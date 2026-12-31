@@ -223,10 +223,11 @@ img { display: block; max-width: 100%; }
 @media (max-width: 560px) { .m-list { grid-template-columns: 1fr; } }
 
 .hb-topbar { padding: 8px 0; display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 20; }
-.hb-brand-row { display: inline-flex; align-items: stretch; gap: 10px; color: inherit; text-decoration: none; }
-.hb-brand-icon { display: flex; align-items: center; flex: 0 0 auto; }
+.hb-brand-row { display: inline-flex; align-items: stretch; gap: 10px; color: inherit; text-decoration: none; height: 60px; }
+.hb-brand-icon { display: flex; align-items: center; flex: 0 0 auto; height: 100%; }
 .hb-brand-icon img { height: 100%; width: auto; display: block; object-fit: contain; }
-.hb-brand { display: block; font-size: 24px; font-weight: 800; color: #1f2937; line-height: 1.15; }
+.hb-brand-text { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+.hb-brand { display: flex; align-items: center; font-size: clamp(28px, 4.5vw, 52px); font-weight: 800; color: #1f2937; line-height: 1; white-space: nowrap; }
 .hb-welcome { display: block; font-size: 13px; color: #6b7280; margin-top: 2px; }
 .hb-auth-btn { background: #0f766e; color: #fff; font-weight: 700; font-size: 13px; padding: 9px 14px; border-radius: 10px; }
 .hb-avatar-wrap { position: relative; }

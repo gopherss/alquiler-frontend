@@ -47,8 +47,8 @@ export function AppLayout() {
       <header className="topbar">
         <div className="container hb-topbar">
           <Link to="/" className="hb-brand-row">
-            <span className="hb-brand-icon"><img src="/alquiler.ico" alt="Alquiler Peruano" style={{ width: 60, height: 60, objectFit: 'contain', display: 'block' }} /></span>
-            <span>
+            <span className="hb-brand-icon"><img src="/alquiler.ico" alt="Alquiler Peruano" /></span>
+            <span className="hb-brand-text">
               <span className="hb-brand"><TypewriterText text="Alquiler Peruano" /></span>
               {user && <span className="hb-welcome">Hola, {user.name.split(' ')[0]}</span>}
             </span>
