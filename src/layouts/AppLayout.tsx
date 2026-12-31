@@ -10,6 +10,21 @@ function getInitials(name: string) {
   return (first + second).toUpperCase();
 }
 
+function TypewriterText({ text, speed = 90 }: { text: string; speed?: number }) {
+  const [shown, setShown] = useState('');
+  useEffect(() => {
+    let i = 0;
+    setShown('');
+    const id = window.setInterval(() => {
+      i += 1;
+      setShown(text.slice(0, i));
+      if (i >= text.length) window.clearInterval(id);
+    }, speed);
+    return () => window.clearInterval(id);
+  }, [text, speed]);
+  return <span className="typewriter">{shown}<span className="typewriter-caret" aria-hidden="true" /></span>;
+}
+
 export function AppLayout() {
   const { user, logout } = useAuthStore();
   const navigate = useNavigate();
@@ -32,10 +47,10 @@ export function AppLayout() {
       <header className="topbar">
         <div className="container hb-topbar">
           <Link to="/" className="hb-brand-row">
-            <span className="hb-brand-icon"><img src="/alquiler.ico" alt="Alquiler Perú" style={{ width: 60, height: 60, objectFit: 'contain', display: 'block' }} /></span>
+            <span className="hb-brand-icon"><img src="/alquiler.ico" alt="Alquiler Peruano" style={{ width: 60, height: 60, objectFit: 'contain', display: 'block' }} /></span>
             <span>
-              <span className="hb-brand">Alquiler Perú</span>
-              <span className="hb-welcome">{user ? `Hola, ${user.name.split(' ')[0]}` : 'Encuentra tu próximo lugar'}</span>
+              <span className="hb-brand"><TypewriterText text="Alquiler Peruano" /></span>
+              {user && <span className="hb-welcome">Hola, {user.name.split(' ')[0]}</span>}
             </span>
           </Link>
 
@@ -60,7 +75,7 @@ export function AppLayout() {
         </div>
       </header>
       <main className="main"><Outlet /></main>
-      <footer className="footer"><div className="container footer-inner"><span>Alquiler Perú</span><span className="muted">Encuentra tu próximo espacio</span></div></footer>
+      <footer className="footer"><div className="container footer-inner"><span>Alquiler Peruano</span><span className="muted">Encuentra tu próximo espacio</span></div></footer>
     </div>
   );
 }
