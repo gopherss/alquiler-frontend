@@ -10,19 +10,24 @@ function getInitials(name: string) {
   return (first + second).toUpperCase();
 }
 
-function TypewriterText({ text, speed = 90 }: { text: string; speed?: number }) {
-  const [shown, setShown] = useState('');
+function BrandText({ text, speed = 90 }: { text: string; speed?: number }) {
+  const [count, setCount] = useState(0);
   useEffect(() => {
     let i = 0;
-    setShown('');
+    setCount(0);
     const id = window.setInterval(() => {
       i += 1;
-      setShown(text.slice(0, i));
+      setCount(i);
       if (i >= text.length) window.clearInterval(id);
     }, speed);
     return () => window.clearInterval(id);
   }, [text, speed]);
-  return <span className="typewriter">{shown}<span className="typewriter-caret" aria-hidden="true" /></span>;
+  return (
+    <span className="typewriter" aria-label={text}>
+      <span className="hb-brand-gradient">{text.slice(0, count)}</span>
+      <span className="typewriter-caret" aria-hidden="true" />
+    </span>
+  );
 }
 
 export function AppLayout() {
@@ -49,7 +54,7 @@ export function AppLayout() {
           <Link to="/" className="hb-brand-row">
             <span className="hb-brand-icon"><img src="/alquiler.ico" alt="Alquiler Peruano" /></span>
             <span className="hb-brand-text">
-              <span className="hb-brand"><TypewriterText text="Alquiler Peruano" /></span>
+              <span className="hb-brand"><BrandText text="Alquiler Peruano" /></span>
               {user && <span className="hb-welcome">Hola, {user.name.split(' ')[0]}</span>}
             </span>
           </Link>

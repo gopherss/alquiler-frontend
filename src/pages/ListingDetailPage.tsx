@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
-import { IoBedOutline, IoWaterOutline, IoLocationOutline, IoCallOutline, IoLogoWhatsapp, IoCalendarOutline, IoHomeOutline, IoExpandOutline } from 'react-icons/io5';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
+import { IoBedOutline, IoWaterOutline, IoLocationOutline, IoCallOutline, IoLogoWhatsapp, IoCalendarOutline, IoHomeOutline, IoExpandOutline, IoArrowBackOutline } from 'react-icons/io5';
 import { ImageLightbox } from '../components/ImageLightbox';
 import { fetchListing, type UiListing } from '../lib/listings';
 import { createBooking } from '../lib/bookings';
@@ -10,6 +10,7 @@ import { getApiErrorMessage } from '../lib/api';
 export function ListingDetailPage() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const location = useLocation();
   const user = useAuthStore((s) => s.user);
   const [item, setItem] = useState<UiListing | null>(null);
   const [loading, setLoading] = useState(true);
@@ -22,6 +23,8 @@ export function ListingDetailPage() {
   const [bookingMsg, setBookingMsg] = useState<string | null>(null);
   const [bookingErr, setBookingErr] = useState<string | null>(null);
   const [bookingLoading, setBookingLoading] = useState(false);
+  const goBack = () => { if (location.key === 'default') navigate('/'); else navigate(-1); };
+  const backButton = <button type="button" className="detail-back-btn" onClick={goBack}><IoArrowBackOutline aria-hidden="true" /><span>Volver</span></button>;
 
   useEffect(() => {
     if (!id) return;
@@ -41,8 +44,8 @@ export function ListingDetailPage() {
     finally { setBookingLoading(false); }
   };
 
-  if (loading) return <div className="container" style={{ padding: 40, display: 'flex', justifyContent: 'center' }}><span className="spinner" /></div>;
-  if (error || !item) return <div className="container"><p className="error">{error || 'Publicación no encontrada.'}</p></div>;
+  if (loading) return <div className="container"><div className="detail-back-row">{backButton}</div><div style={{ padding: 40, display: 'flex', justifyContent: 'center' }}><span className="spinner" /></div></div>;
+  if (error || !item) return <div className="container"><div className="detail-back-row">{backButton}</div><p className="error">{error || 'Publicación no encontrada.'}</p></div>;
 
   const isSale = item.operationType === 'sale';
   const isOwner = user && item.ownerId === user.id;
@@ -51,6 +54,7 @@ export function ListingDetailPage() {
 
   return (
     <div className="container">
+      <div className="detail-back-row">{backButton}</div>
       <div className="detail">
         <div>
           <div className="gallery-main-wrap">

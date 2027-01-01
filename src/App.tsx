@@ -9,6 +9,7 @@ import { RegisterPage } from './pages/RegisterPage';
 import { ListingDetailPage } from './pages/ListingDetailPage';
 import { ListingFormPage } from './pages/ListingFormPage';
 import { ProfilePage } from './pages/ProfilePage';
+import { MyListingsPage } from './pages/MyListingsPage';
 import { AdminUsersPage } from './pages/AdminUsersPage';
 
 function Protected({ children }: { children: ReactNode }) {
@@ -34,6 +35,7 @@ export default function App() {
           <Route path="/listing/new" element={<Protected><ListingFormPage /></Protected>} />
           <Route path="/listing/:id/edit" element={<Protected><ListingFormPage /></Protected>} />
           <Route path="/profile" element={<Protected><ProfilePage /></Protected>} />
+          <Route path="/profile/listings" element={<Protected><MyListingsPage /></Protected>} />
           <Route path="/admin/users" element={<Protected><AdminUsersPage /></Protected>} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
